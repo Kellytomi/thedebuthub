@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { urlFor } from "@/lib/sanity/config";
 
-const FALLBACK_IMAGE = "/images/The Debut Hub.png";
+// Branded art for articles with no cover, rotated so neighbouring cards differ
+const FALLBACK_COVERS = [1, 2, 3, 4].map((n) => `/images/covers/cover-${n}.jpg`);
 
 interface Article {
   id: string;
@@ -40,17 +41,17 @@ export default function ArticleCard({
       <div className="group relative flex flex-col xl:flex-col w-full h-[360px] md:h-[418px] gap-3 cursor-pointer transition-transform duration-300 hover:-translate-y-2">
         <div className="relative w-full h-[350px] overflow-hidden rounded-xl border border-white/70 bg-white/[0.03] shadow-[0_18px_60px_rgba(0,0,0,0.35)] transition-all duration-300 group-hover:border-[#00ccff]/70 group-hover:shadow-[0_22px_70px_rgba(0,109,255,0.16)]">
           <Image
-            src={hasCover ? coverUrl : FALLBACK_IMAGE}
+            src={hasCover ? coverUrl : FALLBACK_COVERS[index % FALLBACK_COVERS.length]}
             alt={article.title || "Article image"}
             width={370}
             height={350}
             priority={index < 3}
             loading={index < 3 ? "eager" : "lazy"}
             sizes="(max-width: 768px) 330px, (max-width: 1200px) 370px, 370px"
-            className={`w-full h-full rounded-md transition-transform duration-700 group-hover:scale-110 ${hasCover ? "" : "p-14 md:p-20"}`}
+            className="object-cover w-full h-full rounded-md transition-transform duration-700 group-hover:scale-110"
             style={{
               aspectRatio: '370/350',
-              objectFit: hasCover ? 'cover' : 'contain'
+              objectFit: 'cover'
             }}
             // Swap via state: setting e.currentTarget.src leaves the broken srcset in place and loops.
             onError={() => setFailedUrl(coverUrl)}
