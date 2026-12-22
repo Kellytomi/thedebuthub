@@ -8,7 +8,7 @@ export function transformSanityArticle(sanityArticle: SanityArticle) {
     title: sanityArticle.title,
     excerpt: sanityArticle.excerpt,
     content: sanityArticle.body, // Keep as Sanity blocks for rich content
-    image: sanityArticle.mainImage ? urlFor(sanityArticle.mainImage).width(800).height(600).url() : '/images/default-article.jpg',
+    image: sanityArticle.mainImage ? urlFor(sanityArticle.mainImage).width(800).height(600).url() : null,
     date: new Date(sanityArticle.publishedAt).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',

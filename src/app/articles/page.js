@@ -39,8 +39,6 @@ export default function ArticlesPage() {
           .filter(article => article && article.id && article.title) // Only valid articles
           .map(article => ({
             ...article,
-            // Keep the original image from Sanity, with fallback
-            image: article.image || '/images/david-image.png',
             // Ensure required fields exist
             title: article.title || 'Untitled Article',
             author: article.author || 'The Debut Hub',
@@ -99,7 +97,6 @@ export default function ArticlesPage() {
           .filter(article => article && article.id && article.title)
           .map(article => ({
             ...article,
-            image: article.image || '/images/david-image.png',
             title: article.title || 'Untitled Article',
             author: article.author || 'The Debut Hub',
             date: article.date || 'Unknown Date',

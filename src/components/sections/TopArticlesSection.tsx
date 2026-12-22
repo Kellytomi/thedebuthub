@@ -7,7 +7,7 @@ interface ProcessedArticle {
   title: string;
   author: string;
   date: string;
-  image: string;
+  image: string | null;
   slug: string;
 }
 
