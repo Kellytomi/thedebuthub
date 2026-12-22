@@ -12,6 +12,11 @@ import {
 import TopArticlesSection from '@/components/sections/TopArticlesSection';
 import { SectionReveal } from '@/components/ui';
 
+// Set here, not in the root layout, or every page inherits the homepage as its canonical
+export const metadata = {
+  alternates: { canonical: 'https://thedebuthub.com' },
+};
+
 export default function Home() {
   return (
     <Layout>

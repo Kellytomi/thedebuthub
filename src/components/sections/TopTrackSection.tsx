@@ -107,7 +107,11 @@ export default function TopTracksSection() {
             objectFit: 'cover'
           }}
           onError={(e) => {
-            e.currentTarget.src = fallbackTracks[index]?.cover || "/images/placeholder.png";
+            // Drop srcset or the browser keeps retrying the broken URL
+            const img = e.currentTarget;
+            if (!img.srcset) return;
+            img.removeAttribute("srcset");
+            img.src = "/images/placeholder.svg";
           }}
         />
 

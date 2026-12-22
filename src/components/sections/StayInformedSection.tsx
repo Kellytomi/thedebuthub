@@ -92,7 +92,7 @@ export default function StayInformedSection() {
               className="w-full sm:flex-1 px-6 py-4 bg-[#252525]/30 border border-slate-700 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
               required
             />
-            <Button onClick={() => alert("Action triggered!")} ariaLabel="Subscribe to newsletter">
+            <Button ariaLabel="Subscribe to newsletter">
               Subscribe
             </Button>
           </div>

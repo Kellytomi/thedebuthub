@@ -267,23 +267,25 @@ export default function ArticlePage({ params }) {
         </motion.header>
 
         {/* Featured Image */}
-        <motion.div
-          className="relative w-full rounded-[20px] overflow-hidden mb-8"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-          custom={2}
-        >
-          <Image
-            src={article.image}
-            alt={article.title}
-            width={1200}
-            height={800}
-            className="w-full h-auto rounded-[20px]"
-            priority
-          />
-        </motion.div>
+        {article.image && (
+          <motion.div
+            className="relative w-full rounded-[20px] overflow-hidden mb-8"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={2}
+          >
+            <Image
+              src={article.image}
+              alt={article.title}
+              width={1200}
+              height={800}
+              className="w-full h-auto rounded-[20px]"
+              priority
+            />
+          </motion.div>
+        )}
       </article>
 
       {/* Article Content Section */}

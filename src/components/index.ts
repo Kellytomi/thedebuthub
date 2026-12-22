@@ -9,6 +9,3 @@ export * from './sections';
 
 // UI Components
 export * from './ui';
-
-// Utility Components
-export * from './utils';

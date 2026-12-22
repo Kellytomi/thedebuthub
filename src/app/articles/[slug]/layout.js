@@ -10,12 +10,23 @@ const OG_HEIGHT = 630
 // This layout does it instead, which keeps the social/SEO tags in the server-rendered HTML.
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  const article = await getArticleMetadata(slug)
+  const articleUrl = `${SITE_URL}/articles/${slug}`
+  const alternates = { canonical: articleUrl }
+
+  let article
+  try {
+    article = await getArticleMetadata(slug)
+  } catch {
+    // Sanity is unreachable: don't tell search engines a real article is missing
+    return { alternates }
+  }
 
   if (!article) {
     return {
       title: 'Article Not Found - The Debut Hub',
       description: 'The requested article could not be found.',
+      alternates,
+      robots: { index: false },
     }
   }
 
@@ -24,7 +35,6 @@ export async function generateMetadata({ params }) {
     article.seo?.metaDescription ||
     article.excerpt ||
     `Read ${article.title} on The Debut Hub - Nigerian music discovery.`
-  const articleUrl = `${SITE_URL}/articles/${slug}`
 
   // Use the article's cover image, cropped to the 1.91:1 ratio social platforms expect.
   // `fit('crop')` guarantees the output is exactly 1200x630 (without it Sanity can
@@ -44,9 +54,7 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
-    alternates: {
-      canonical: articleUrl,
-    },
+    alternates,
     openGraph: {
       title,
       description,
