@@ -1,5 +1,8 @@
 import { getAllArticles } from '@/lib/sanity/api';
 
+// Rebuild hourly so newly published articles appear without a redeploy
+export const revalidate = 3600;
+
 export default async function sitemap() {
   const baseUrl = 'https://thedebuthub.com';
   const now = new Date();
@@ -20,23 +23,16 @@ export default async function sitemap() {
     },
   ];
 
-  // Dynamic article pages
-  let articlePages = [];
-  
-  try {
-    const articles = await getAllArticles();
-    articlePages = articles
-      .filter(article => article.slug) // Only articles with valid slugs
-      .map(article => ({
-        url: `${baseUrl}/articles/${article.slug}`,
-        lastModified: new Date(article._updatedAt || article._createdAt || now),
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      }));
-  } catch (error) {
-    console.error('Error generating sitemap for articles:', error);
-    // Continue without article pages if there's an error
-  }
+  // Not caught on purpose: a failed refresh keeps serving the last good sitemap
+  const articles = await getAllArticles();
+  const articlePages = articles
+    .filter(article => article.slug) // Only articles with valid slugs
+    .map(article => ({
+      url: `${baseUrl}/articles/${article.slug}`,
+      lastModified: new Date(article._updatedAt || now),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    }));
 
   return [...staticPages, ...articlePages];
 }

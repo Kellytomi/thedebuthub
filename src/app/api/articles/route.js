@@ -12,7 +12,7 @@ export async function GET(request) {
     const category = searchParams.get("category");
     const isFeatured = searchParams.get("featured") === "true";
     const sort = searchParams.get("sort");
-    const limit = parseInt(searchParams.get("limit") || "15");
+    const limit = parseInt(searchParams.get("limit"));
     const offset = parseInt(searchParams.get("offset") || "0");
     const searchQuery = searchParams.get("search"); // Get search query
 
@@ -39,8 +39,11 @@ export async function GET(request) {
       });
     }
 
-    // Apply limit and offset for pagination
-    const paginatedArticles = articles.slice(offset, offset + limit);
+    // Apply limit and offset for pagination (no limit = everything)
+    const paginatedArticles = articles.slice(
+      offset,
+      limit ? offset + limit : undefined
+    );
     const totalCount = articles.length;
 
     const response = NextResponse.json({
@@ -49,10 +52,10 @@ export async function GET(request) {
       total: totalCount,
       count: paginatedArticles.length,
       pagination: {
-        limit,
+        limit: limit || totalCount,
         offset,
         total: totalCount,
-        hasMore: offset + limit < totalCount,
+        hasMore: offset + paginatedArticles.length < totalCount,
       },
       timestamp: Date.now(),
       version: "2.1.0", // Updated version for Sanity integration

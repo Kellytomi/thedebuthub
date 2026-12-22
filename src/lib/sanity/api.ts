@@ -27,14 +27,11 @@ export function transformSanityArticle(sanityArticle: SanityArticle) {
   }
 }
 
+// List queries throw on failure so callers can tell a Sanity outage from "no articles"
 // Get all articles
 export async function getAllArticles() {
-  try {
-    const articles = await client.fetch(queries.getAllArticles)
-    return articles.map(transformSanityArticle)
-  } catch (error) {
-    return []
-  }
+  const articles = await client.fetch(queries.getAllArticles)
+  return articles.map(transformSanityArticle)
 }
 
 // Get article by slug
@@ -49,11 +46,7 @@ export async function getArticleBySlug(slug: string) {
 
 // Get the article fields needed to build page metadata (Open Graph / Twitter cards)
 export async function getArticleMetadata(slug: string) {
-  try {
-    return await client.fetch(queries.getArticleMetadata, { slug })
-  } catch (error) {
-    return null
-  }
+  return await client.fetch(queries.getArticleMetadata, { slug })
 }
 
 // Get related articles
@@ -71,22 +64,14 @@ export async function getRelatedArticles(category: string, currentId: string) {
 
 // Get articles by category
 export async function getArticlesByCategory(category: string) {
-  try {
-    const articles = await client.fetch(queries.getArticlesByCategory, { category })
-    return articles.map(transformSanityArticle)
-  } catch (error) {
-    return []
-  }
+  const articles = await client.fetch(queries.getArticlesByCategory, { category })
+  return articles.map(transformSanityArticle)
 }
 
 // Get featured articles
 export async function getFeaturedArticles() {
-  try {
-    const articles = await client.fetch(queries.getFeaturedArticles)
-    return articles.map(transformSanityArticle)
-  } catch (error) {
-    return []
-  }
+  const articles = await client.fetch(queries.getFeaturedArticles)
+  return articles.map(transformSanityArticle)
 }
 
 // Get raw Sanity article (for rich content rendering)
@@ -100,10 +85,6 @@ export async function getRawArticleBySlug(slug: string) {
 
 // Search articles by query
 export async function searchArticles(query: string) {
-  try {
-    const articles = await client.fetch(queries.searchArticles, { query: `*${query}*` } as any)
-    return articles.map(transformSanityArticle)
-  } catch (error) {
-    return []
-  }
+  const articles = await client.fetch(queries.searchArticles, { query: `*${query}*` } as any)
+  return articles.map(transformSanityArticle)
 }

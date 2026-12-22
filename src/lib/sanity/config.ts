@@ -33,6 +33,7 @@ export const queries = {
     publishedAt,
     category,
     author,
+    _updatedAt,
     "estimatedReadingTime": round(length(pt::text(body)) / 5 / 200)
   }`,
   

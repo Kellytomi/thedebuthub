@@ -2,7 +2,6 @@ import { Geist, Geist_Mono, Montserrat, Dancing_Script, DM_Sans } from "next/fon
 import "./globals.css";
 import { validateOnStartup } from "@/lib/utils/env-validation";
 import { Analytics } from "@vercel/analytics/next";
-import { PerformanceOptimizer } from "@/components/utils";
 import { TRPCProvider } from "@/components/sections";
 
 const geistSans = Geist({
@@ -125,11 +124,6 @@ export const metadata = {
   
   // DNS verification is preferred - no HTML meta tags needed
   
-  // Additional SEO enhancements
-  alternates: {
-    canonical: 'https://thedebuthub.com',
-  },
-  
   // Open Graph additional properties
   category: 'music',
   
@@ -236,7 +230,6 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${dancingScript.variable} ${dmSans.variable} antialiased bg-slate-900`}
       >
-        <PerformanceOptimizer />
         <TRPCProvider>
           {children}
         </TRPCProvider>

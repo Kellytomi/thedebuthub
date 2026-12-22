@@ -11,33 +11,6 @@ const MotionDiv = dynamic(() => import("framer-motion").then(mod => ({ default: 
   ssr: false
 });
 
-const fallbackAlbums = [
-  {
-    id: 1,
-    title: "Morayo",
-    artist: "Wizkid",
-    cover: "/images/album2.png",
-    tracks: "16 tracks",
-    popularity: 98,
-  },
-  {
-    id: 2,
-    title: "HEIS",
-    artist: "Rema",
-    cover: "/images/rema-image.png",
-    tracks: "11 tracks",
-    popularity: 95,
-  },
-  {
-    id: 3,
-    title: "No Sign Of Weakness",
-    artist: "Burna Boy",
-    cover: "/images/album1.png",
-    tracks: "15 tracks",
-    popularity: 92,
-  },
-];
-
 export default function TopAlbumsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -109,8 +82,11 @@ export default function TopAlbumsSection() {
             objectFit: 'cover'
           }}
           onError={(e) => {
-            e.currentTarget.src =
-              fallbackAlbums[index]?.cover || "/images/placeholder.png";
+            // Drop srcset or the browser keeps retrying the broken URL
+            const img = e.currentTarget;
+            if (!img.srcset) return;
+            img.removeAttribute("srcset");
+            img.src = "/images/placeholder.svg";
           }}
         />
         {album.spotifyUrl && (
