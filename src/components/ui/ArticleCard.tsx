@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { urlFor } from "@/lib/sanity/config";
 
-const FALLBACK_IMAGE = "/images/The Debut Hub-black.png";
+const FALLBACK_IMAGE = "/images/The Debut Hub.png";
 
 interface Article {
   id: string;
@@ -47,7 +47,7 @@ export default function ArticleCard({
             priority={index < 3}
             loading={index < 3 ? "eager" : "lazy"}
             sizes="(max-width: 768px) 330px, (max-width: 1200px) 370px, 370px"
-            className="w-full h-full rounded-md transition-transform duration-700 group-hover:scale-110"
+            className={`w-full h-full rounded-md transition-transform duration-700 group-hover:scale-110 ${hasCover ? "" : "p-14 md:p-20"}`}
             style={{
               aspectRatio: '370/350',
               objectFit: hasCover ? 'cover' : 'contain'
