@@ -35,13 +35,10 @@ export async function getAllArticles() {
 }
 
 // Get article by slug
+// Throws on failure: a Sanity outage must not turn a live article into a 404
 export async function getArticleBySlug(slug: string) {
-  try {
-    const article = await client.fetch(queries.getArticleBySlug, { slug })
-    return article ? transformSanityArticle(article) : null
-  } catch (error) {
-    return null
-  }
+  const article = await client.fetch(queries.getArticleBySlug, { slug })
+  return article ? transformSanityArticle(article) : null
 }
 
 // Get the article fields needed to build page metadata (Open Graph / Twitter cards)

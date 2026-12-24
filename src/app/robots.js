@@ -3,7 +3,7 @@ export default function robots() {
     rules: [
       {
         userAgent: '*',
-        // Article text loads from /api/articles and needs /_next assets to render
+        // Article search loads from /api/articles
         allow: ['/', '/api/articles'],
         disallow: ['/api/', '/admin/', '/studio/'],
         crawlDelay: 1, // Be nice to servers
